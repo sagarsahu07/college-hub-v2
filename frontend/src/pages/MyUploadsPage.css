@@ -1,0 +1,17 @@
+.my-uploads-page { padding: 28px 0 60px; }
+
+.upload-list { display: flex; flex-direction: column; gap: 10px; }
+.upload-list-item {
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px;
+  background: var(--bg-card); border: 1.5px solid var(--border); border-radius: var(--radius-lg);
+  transition: var(--transition);
+}
+.upload-list-item:hover { box-shadow: var(--shadow-sm); border-color: var(--border-dark); }
+.upload-list-icon {
+  width: 40px; height: 40px; border-radius: var(--radius); flex-shrink: 0;
+  background: var(--primary-50); color: var(--primary); display: flex; align-items: center; justify-content: center;
+}
+.upload-list-content { flex: 1; min-width: 0; }
+.upload-list-title { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.upload-list-meta { font-size: 12px; color: var(--text-muted); }
+.upload-rejection-reason { font-size: 12px; color: var(--danger); margin-top: 4px; }

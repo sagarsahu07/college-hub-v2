@@ -1,0 +1,6 @@
+.notices-page { padding: 32px 0 60px; }
+.notice-form { margin-bottom: 24px; display: flex; flex-direction: column; gap: 4px; }
+.notices-full-list { display: flex; flex-direction: column; gap: 12px; }
+.notice-footer-row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.notice-delete-btn { color: var(--text-light); padding: 4px; border-radius: var(--radius); transition: var(--transition); }
+.notice-delete-btn:hover { color: var(--danger); background: var(--danger-50); }

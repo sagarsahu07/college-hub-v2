@@ -1,0 +1,282 @@
+/* ── Google Fonts ─────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap');
+
+/* ── Design Tokens ──────────────────────────────────────────────────────────── */
+:root {
+  --primary:       #4F46E5;
+  --primary-light: #6366F1;
+  --primary-dark:  #3730A3;
+  --primary-50:    #EEF2FF;
+  --primary-100:   #E0E7FF;
+
+  --secondary:     #22C55E;
+  --secondary-dark:#16A34A;
+  --secondary-50:  #F0FDF4;
+
+  --accent:        #F59E0B;
+  --accent-dark:   #D97706;
+  --accent-50:     #FFFBEB;
+
+  --danger:        #EF4444;
+  --danger-50:     #FEF2F2;
+
+  --bg:            #F8FAFC;
+  --bg-card:       #FFFFFF;
+  --text:          #0F172A;
+  --text-muted:    #64748B;
+  --text-light:    #94A3B8;
+  --border:        #E2E8F0;
+  --border-dark:   #CBD5E1;
+
+  --shadow-sm:     0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+  --shadow:        0 4px 16px rgba(0,0,0,.08);
+  --shadow-lg:     0 10px 40px rgba(0,0,0,.12);
+  --shadow-xl:     0 20px 60px rgba(79,70,229,.15);
+
+  --radius-sm:     8px;
+  --radius:        12px;
+  --radius-lg:     16px;
+  --radius-xl:     24px;
+  --radius-full:   9999px;
+
+  --font-display:  'Syne', sans-serif;
+  --font-body:     'Plus Jakarta Sans', sans-serif;
+
+  --transition:    all 0.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+  --bg:        #0F172A;
+  --bg-card:   #1E293B;
+  --text:      #F1F5F9;
+  --text-muted:#94A3B8;
+  --text-light:#64748B;
+  --border:    #334155;
+  --border-dark:#475569;
+}
+
+/* ── Reset ──────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s, color 0.3s;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-dark); border-radius: 99px; }
+
+/* ── Utility ─────────────────────────────────────────────────────────────── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.container-wide { max-width: 1400px; margin: 0 auto; padding: 0 32px; }
+
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; }
+
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+
+/* ── Cards ──────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: var(--radius-full);
+  font-size: 14px; font-weight: 600; font-family: var(--font-body);
+  transition: var(--transition); white-space: nowrap;
+}
+.btn-primary {
+  background: var(--primary); color: white;
+  box-shadow: 0 4px 14px rgba(79,70,229,.35);
+}
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(79,70,229,.4); }
+.btn-secondary { background: var(--secondary); color: white; box-shadow: 0 4px 14px rgba(34,197,94,.3); }
+.btn-secondary:hover { background: var(--secondary-dark); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+.btn-outline:hover { background: var(--primary-50); }
+.btn-ghost { background: transparent; color: var(--text-muted); }
+.btn-ghost:hover { background: var(--border); color: var(--text); }
+.btn-danger { background: var(--danger); color: white; }
+.btn-sm { padding: 6px 14px; font-size: 13px; }
+.btn-lg { padding: 14px 28px; font-size: 16px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* ── Form Elements ───────────────────────────────────────────────────────── */
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.form-label { font-size: 14px; font-weight: 600; color: var(--text); }
+.form-input, .form-select, .form-textarea {
+  width: 100%; padding: 10px 14px;
+  background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: var(--radius); font-family: var(--font-body);
+  font-size: 14px; color: var(--text);
+  transition: var(--transition); outline: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,.12);
+}
+.form-textarea { resize: vertical; min-height: 100px; }
+.form-error { font-size: 12px; color: var(--danger); margin-top: 4px; }
+
+/* Multi-column form layouts — shared across Auth, Upload, Notices, Assignments, Profile */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+/* ── Badges ──────────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: var(--radius-full);
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+}
+.badge-primary { background: var(--primary-100); color: var(--primary-dark); }
+.badge-secondary { background: var(--secondary-50); color: var(--secondary-dark); }
+.badge-accent  { background: var(--accent-50);  color: var(--accent-dark); }
+.badge-success { background: var(--secondary-50); color: var(--secondary-dark); }
+.badge-warning { background: var(--accent-50); color: var(--accent-dark); }
+.badge-danger  { background: var(--danger-50);  color: var(--danger); }
+.badge-muted   { background: var(--border); color: var(--text-muted); }
+
+/* ── Semantic icon-color utilities (stat icons, category icons) ─────────────── */
+/* Shared across ResourceCard, DashboardPage, AdminPage overview, and Home —
+   centralized here so none of those files silently depends on another's CSS. */
+.icon-primary   { background: var(--primary-50);   color: var(--primary); }
+.icon-accent    { background: var(--accent-50);    color: var(--accent-dark); }
+.icon-secondary { background: var(--secondary-50); color: var(--secondary-dark); }
+.icon-danger    { background: var(--danger-50);    color: var(--danger); }
+.icon-muted     { background: var(--border);       color: var(--text-muted); }
+
+/* ── Animations ──────────────────────────────────────────────────────────── */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .5; } }
+@keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+
+.fade-in { animation: fadeIn 0.3s ease; }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--border) 25%, var(--bg) 50%, var(--border) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius);
+}
+
+/* ── Page layout ─────────────────────────────────────────────────────────── */
+.page-wrapper { min-height: 100vh; display: flex; flex-direction: column; }
+.main-content { flex: 1; padding: 32px 0; }
+
+.page-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px; flex-wrap: wrap; gap: 16px;
+}
+.page-title-wrap { display: flex; align-items: center; gap: 14px; }
+.page-icon {
+  width: 48px; height: 48px; border-radius: var(--radius-lg); flex-shrink: 0;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(79,70,229,.3);
+}
+.page-title { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--text); }
+.page-subtitle { color: var(--text-muted); margin-top: 4px; }
+.result-count {
+  font-size: 13px; color: var(--text-muted);
+  background: var(--border); padding: 4px 12px; border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+/* ── Pagination ──────────────────────────────────────────────────────────── */
+.pagination { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 40px; flex-wrap: wrap; }
+.page-numbers { display: flex; gap: 4px; }
+.page-num {
+  width: 36px; height: 36px; border-radius: var(--radius);
+  font-size: 14px; font-weight: 600; color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+}
+.page-num:hover { background: var(--border); color: var(--text); }
+.page-num.active { background: var(--primary); color: white; }
+
+/* ── Empty state ─────────────────────────────────────────────────────────── */
+.empty-state {
+  text-align: center; padding: 80px 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  color: var(--text-muted);
+}
+.empty-state h3 { font-size: 18px; color: var(--text); }
+
+/* ── Filter tabs (notifications, reports, my-uploads, notices) ──────────────── */
+.notif-filter-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.notif-filter-tabs button {
+  padding: 7px 18px; border-radius: var(--radius-full); font-size: 13px; font-weight: 600;
+  color: var(--text-muted); border: 1.5px solid var(--border); transition: var(--transition);
+  white-space: nowrap;
+}
+.notif-filter-tabs button.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+/* ── Admin / data-table toolbar primitives (search + filter dropdown) ───────── */
+/* Named distinctly from FilterBar's .search-input/.filter-select (different visual
+   spec — pill-shaped vs square) so the two never collide regardless of CSS load order. */
+.admin-toolbar { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.table-search-wrap { position: relative; flex: 1; min-width: 200px; }
+.table-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-light); }
+.table-search-input {
+  width: 100%; padding: 9px 14px 9px 36px;
+  background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius);
+  font-size: 13px; font-family: var(--font-body); color: var(--text); outline: none; transition: var(--transition);
+}
+.table-search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,.12); }
+.table-filter-select {
+  padding: 9px 14px; background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius);
+  font-size: 13px; font-family: var(--font-body); color: var(--text); outline: none; transition: var(--transition);
+}
+.table-filter-select:focus { border-color: var(--primary); }
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .container-wide { padding: 0 20px; }
+  .admin-grid-2, .dash-grid-2 { grid-template-columns: 1fr; }
+}
+
+/* Mobile / small tablet */
+@media (max-width: 768px) {
+  .container, .container-wide { padding: 0 16px; }
+  .page-title { font-size: 22px; }
+  .page-icon { width: 40px; height: 40px; }
+  .btn-lg { padding: 12px 20px; font-size: 15px; }
+  .grid-auto { grid-template-columns: 1fr; }
+  .page-header { align-items: flex-start; }
+  .admin-toolbar { flex-direction: column; align-items: stretch; }
+  .table-search-wrap { min-width: 0; }
+  .form-row, .form-row-3 { grid-template-columns: 1fr; }
+}
+
+/* Narrow phones */
+@media (max-width: 420px) {
+  .page-title-wrap { gap: 10px; }
+  .page-icon { width: 36px; height: 36px; }
+  .card { padding: 16px; }
+  .btn { padding: 9px 16px; font-size: 13px; }
+}
